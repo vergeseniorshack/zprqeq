@@ -1,0 +1,140 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #07090c;
+  --color-panel: #0b0f15;
+  --color-panel2: #10151d;
+  --color-line: #202733;
+  --color-muted: #8590a2;
+  --color-lime: #d7fa6b;
+  --color-go: #63e6ae;
+  --color-caution: #f3c969;
+  --color-nogo: #ff716f;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  color-scheme: dark;
+  scrollbar-color: #2a3444 transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: #edf1f7;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-lime) 70%, transparent);
+  outline-offset: 2px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(ellipse 90% 65% at 50% -10%, black, transparent 78%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 12% -8%, rgba(201, 244, 90, 0.07), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 92% 4%, rgba(94, 230, 168, 0.045), transparent 70%);
+}
+
+::selection {
+  background: rgba(201, 244, 90, 0.24);
+  color: #fff;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.hairline {
+  background-image: linear-gradient(to right, transparent, var(--color-line), transparent);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-lime) var(--fill, 0%), #232c3a var(--fill, 0%));
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #232c3a;
+}
+input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-lime);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: #f4ffd9;
+  border: 2px solid #0b0f14;
+  box-shadow: 0 0 0 1px var(--color-lime), 0 0 16px rgba(201, 244, 90, 0.5);
+  cursor: grab;
+}
+input[type="range"]::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: #f4ffd9;
+  border: 2px solid #0b0f14;
+  box-shadow: 0 0 0 1px var(--color-lime);
+  cursor: grab;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
